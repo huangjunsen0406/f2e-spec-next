@@ -26,7 +26,7 @@ npx @f2e-spec-next/f2elint@latest
 2. **样式检查**：按需启用 Stylelint 17（内置 CSS / Less / SCSS 与 Vue SFC 支持）
 3. **代码格式化**：按需选择 **Prettier 3** 或 **Oxfmt**（自动在 `eslint.config.mjs` 末尾挂载 `eslint-config-prettier/flat`，彻底消除排版冲突）
 4. **VS Code 快捷代码片段**：按需多选写入 `.vscode/f2e-spec-next.code-snippets`（Vue 3 含 `vbase` / `vbase-scss` / `vbase-props` / `vbase-model`；React 含 `rfc` / `rfcp` / `rfcd` / `rhook`）
-5. **Git 提交卡点**（检测到 `.git` 目录时自动询问）：按需启用 Husky v9 + `lint-staged` + Commitlint
+5. **Git 提交卡点**（检测到 `.git` 目录时自动询问）：按需启用 Husky v9 + `lint-staged` + Commitlint（以及可选的 `czg` 交互式提交 `pnpm commit`）
 6. **自动安装依赖**：选择 `pnpm` / `npm` / `yarn` 自动安装新增的 `devDependencies`
 
 ### 常用非交互式命令（适合 CI 或项目模板）

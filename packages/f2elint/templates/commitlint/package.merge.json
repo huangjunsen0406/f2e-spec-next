@@ -2,9 +2,6 @@
   "scripts": {
     "prepare": "husky"
   },
-  "commitlint": {
-    "extends": ["@f2e-spec-next/commitlint-config"]
-  },
   "devDependencies": {
     "@commitlint/cli": "^20.4.4",
     "@f2e-spec-next/commitlint-config": "^0.1.0",

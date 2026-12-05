@@ -38,6 +38,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
     .option('--oxfmt', '启用 Oxfmt 高性能代码格式化', false)
     .option('--lint-staged', '启用 Husky + lint-staged 提交卡点', false)
     .option('--commitlint', '启用 Commitlint 提交信息检查', false)
+    .option('--cz', '启用 czg 交互式提交（pnpm commit）', false)
     .action(async (project: string, opts) => {
       await f2elint(project, {
         ...opts,
@@ -175,6 +176,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
 
     let lintStaged = false;
     let commitlint = false;
+    let cz = false;
 
     if (isGitRoot) {
       const enableLintStaged = await confirm({
@@ -196,6 +198,19 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
         process.exit(0);
       }
       commitlint = enableCommitlint;
+
+      if (commitlint) {
+        const enableCz = await confirm({
+          message: '💬 启用 czg 交互式提交（pnpm commit）？',
+          initialValue: false,
+        });
+
+        if (isCancel(enableCz)) {
+          cancel('👋 已取消');
+          process.exit(0);
+        }
+        cz = enableCz;
+      }
     }
 
     const s1 = spinner();
@@ -211,6 +226,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
         oxfmt: formatter === 'oxfmt',
         lintStaged,
         commitlint,
+        cz,
         disableLog: true,
       });
       s1.stop('✅ 规范配置初始化完成');

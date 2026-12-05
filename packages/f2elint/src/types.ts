@@ -12,6 +12,8 @@ export interface F2elintOptions {
   prettier?: boolean;
   oxfmt?: boolean;
   commitlint?: boolean;
+  /** 启用 czg 交互式提交（pnpm commit） */
+  cz?: boolean;
   lintStaged?: boolean;
   disableLog?: boolean;
   bumpDependencies?: boolean;

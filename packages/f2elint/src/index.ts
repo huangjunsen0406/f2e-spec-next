@@ -39,6 +39,7 @@ export default async function f2elint(
     prettier: Boolean(options.prettier),
     oxfmt: Boolean(options.oxfmt),
     commitlint: Boolean(options.commitlint),
+    cz: Boolean(options.cz),
     lintStaged: Boolean(options.lintStaged),
     disableLog: options.disableLog,
     bumpDependencies: options.bumpDependencies,
@@ -69,6 +70,9 @@ export default async function f2elint(
   }
   if (normalizedOptions.commitlint) {
     await initTemplate('commitlint');
+  }
+  if (normalizedOptions.cz) {
+    await initTemplate('cz');
   }
 
   writeVsCodeSnippets(projectFullPath, snippets);

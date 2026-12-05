@@ -48,6 +48,7 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(existsSync(join(tempDir, 'stylelint.config.mjs'))).toBe(true);
     expect(existsSync(join(tempDir, '.husky/pre-commit'))).toBe(true);
     expect(existsSync(join(tempDir, '.husky/commit-msg'))).toBe(true);
+    expect(existsSync(join(tempDir, 'commitlint.config.mjs'))).toBe(true);
 
     const eslintConfig = readFileSync(join(tempDir, 'eslint.config.mjs'), 'utf-8');
     expect(eslintConfig).toContain("import { react } from '@f2e-spec-next/eslint-config'");
@@ -203,5 +204,25 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(snippetsJson['Vue 3 Script Setup Base (CSS)'].body[0]).toBe('<script setup lang="ts">');
     expect(snippetsJson['React Functional Component'].prefix).toBe('rfc');
     expect(snippetsJson['React Custom Hook'].prefix).toBe('rhook');
+  });
+
+  it('支持可选启用 czg 交互式提交（pnpm commit）并复用 commitlint.config.mjs', async () => {
+    await f2elint(tempDir, {
+      template: 'base',
+      commitlint: true,
+      cz: true,
+      disableLog: true,
+      bumpDependencies: false,
+    });
+
+    const commitlintConfig = readFileSync(join(tempDir, 'commitlint.config.mjs'), 'utf-8');
+    expect(commitlintConfig).toContain(
+      "export { default } from '@f2e-spec-next/commitlint-config'",
+    );
+
+    const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
+    expect(pkg.scripts.commit).toBe('czg');
+    expect(pkg.devDependencies.czg).toBeDefined();
+    expect(pkg.devDependencies['@f2e-spec-next/commitlint-config']).toBeDefined();
   });
 });

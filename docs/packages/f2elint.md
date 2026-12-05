@@ -17,7 +17,7 @@ npx @f2e-spec-next/f2elint@latest
 3. **Stylelint 17**：是否启用样式检查；
 4. **代码格式化工具**：`Prettier 3` / `Oxfmt` / `暂不启用`（在 `custom` 模式下默认推荐「暂不启用」，防止与自带排版的社区包冲突）；
 5. **VS Code 快捷代码片段（多选）**：默认根据预设自动预勾选 `vue` 或 `react`，支持多选或取消；
-6. **Git 提交卡点**（检测到 `.git` 目录时显示）：按需启用 Husky v9 + `lint-staged` 与 Commitlint，并选择包管理器安装依赖。
+6. **Git 提交卡点**（检测到 `.git` 目录时显示）：按需启用 Husky v9 + `lint-staged`、Commitlint 以及可选的 `czg` 交互式提交（`pnpm commit`），并选择包管理器安装依赖。
 
 ## 命令行参数（非交互模式）
 
@@ -53,6 +53,7 @@ npx @f2e-spec-next/f2elint@latest . --template base --snippets vue,react
 | `--oxfmt`            | 启用 Oxfmt 格式化（自动挂载 `eslint-config-prettier/flat`）                    | `false` |
 | `--lint-staged`      | 启用 Husky v9 + `lint-staged` 提交前检查                                       | `false` |
 | `--commitlint`       | 启用 Commitlint 提交信息规范检查                                               | `false` |
+| `--cz`               | 启用 `czg` 交互式提交（`pnpm commit`，复用 `commitlint.config.mjs` 中文引导）  | `false` |
 
 ## 接入自定义社区 ESLint 包
 
