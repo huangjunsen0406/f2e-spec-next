@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "F2E Spec Next React",
+  "extends": "./web.json",
+  "compilerOptions": {
+    "jsx": "react-jsx"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@f2e-spec-next/tsconfig",
+  "version": "0.1.0",
+  "description": "面向现代前端与 Node.js 工程的 TypeScript 共享配置预设",
+  "keywords": [
+    "tsconfig",
+    "typescript",
+    "f2e-spec-next"
+  ],
+  "homepage": "https://github.com/huangjunsen0406/f2e-spec-next#readme",
+  "bugs": {
+    "url": "https://github.com/huangjunsen0406/f2e-spec-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git",
+    "directory": "packages/tsconfig"
+  },
+  "license": "MIT",
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json",
+    "./node.json": "./node.json",
+    "./web.json": "./web.json",
+    "./react.json": "./react.json"
+  },
+  "files": [
+    "base.json",
+    "node.json",
+    "web.json",
+    "react.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "echo \"tsconfig 为静态 JSON 预设，无需编译\"",
+    "test": "vitest run",
+    "typecheck": "echo \"tsconfig 为静态 JSON 预设，跳过类型检查\""
+  },
+  "peerDependencies": {
+    "typescript": ">=5.5.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
