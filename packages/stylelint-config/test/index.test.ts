@@ -69,4 +69,38 @@ describe('@f2e-spec-next/stylelint-config', () => {
     });
     expect(result.results[0]?.warnings ?? []).toEqual([]);
   });
+
+  it('支持 Vue 单文件组件中的 :deep()、:slotted()、v-bind() 与 SCSS', async () => {
+    const validVue = [
+      '<template><div class="box"><slot /></div></template>',
+      '<style lang="scss" scoped>',
+      '$gap: 12px;',
+      '.box {',
+      '  color: v-bind(themeColor);',
+      '  padding: $gap;',
+      '  :deep(.inner) { margin: 0; }',
+      '  :slotted(span) { display: block; }',
+      '}',
+      '</style>',
+      '',
+    ].join('\n');
+
+    const valid = await stylelint.lint({
+      config,
+      code: validVue,
+      codeFilename: 'Card.vue',
+    });
+    expect(valid.results[0]?.warnings ?? []).toEqual([]);
+
+    const badVue =
+      '<template><div /></template>\n<style scoped>\n#root { color: #12345; }\n</style>\n';
+    const invalid = await stylelint.lint({
+      config,
+      code: badVue,
+      codeFilename: 'Bad.vue',
+    });
+    const rules = (invalid.results[0]?.warnings ?? []).map((w) => w.rule);
+    expect(rules).toContain('selector-max-id');
+    expect(rules).toContain('color-no-invalid-hex');
+  });
 });

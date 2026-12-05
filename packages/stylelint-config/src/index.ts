@@ -1,6 +1,7 @@
 import type { Config } from 'stylelint';
 import less from './less.js';
 import scss from './scss.js';
+import vue from './vue.js';
 
 const miniappTags = [
   'page',
@@ -43,7 +44,7 @@ const config: Config = {
     'selector-pseudo-class-no-unknown': [
       true,
       {
-        ignorePseudoClasses: ['global', 'local', 'export'],
+        ignorePseudoClasses: ['global', 'local', 'export', 'deep', 'slotted'],
       },
     ],
     'selector-pseudo-element-no-unknown': true,
@@ -74,7 +75,7 @@ const config: Config = {
     ],
     'selector-max-id': 0,
   },
-  overrides: [less, scss],
+  overrides: [less, scss, vue],
   ignoreFiles: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx'],
 };
 
