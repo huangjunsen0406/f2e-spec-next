@@ -15,11 +15,11 @@ npx @f2e-spec-next/f2elint@latest
 
 交互式引导将帮助你按需配置：
 
-- **ESLint 9 Flat Config**：内置 `base` / `react`，或选择「自定义社区包」输入任意 npm 包名（如 `@antfu/eslint-config`、`@sxzz/eslint-config` 或团队私有包）
-- **Stylelint 17**：支持 CSS / Less / SCSS
-- **代码格式化**：Prettier 3 / Oxfmt（选社区包且其自带格式化时可选择跳过，避免冲突）
-- **Git 提交卡点**：Husky v9 + Lint-Staged + Commitlint
-- **VS Code 集成**：保存自动修复与推荐插件
+- **ESLint 9 Flat Config**：内置 `react`、`vue`（Vue 3 `<script setup lang="ts">`）、`base`，或选择「自定义社区包」输入任意 npm 包名（如 `@antfu/eslint-config`、`@sxzz/eslint-config` 或团队私有包）
+- **Stylelint 17**：支持 CSS / Less / SCSS 与 Vue 单文件组件（含 `:deep()`、`:slotted()`、`v-bind()`）
+- **代码格式化**：Prettier 3 或 Oxfmt（自动挂载 `eslint-config-prettier/flat` 彻底关闭排版冲突）
+- **Git 提交卡点**：Husky v9 + Lint-Staged（按 `eslint --fix` → 格式化顺序执行）+ Commitlint
+- **VS Code 集成**：保存自动修复与推荐插件（Vue 项目自动推荐 `Vue.volar`）
 
 ## 一键初始化 Vitest 测试环境
 
@@ -27,4 +27,4 @@ npx @f2e-spec-next/f2elint@latest
 npx @f2e-spec-next/f2etest@latest
 ```
 
-支持 `base`（Node）、`web`（happy-dom）、`react` 与 `preact` 四种预设，并自动清理旧 Jest 配置。
+支持 `base`（Node）、`web`（happy-dom）、`react`、`vue`（Vue 3）与 `preact` 五种预设，并自动清理旧 Jest 配置。
