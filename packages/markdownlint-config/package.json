@@ -1,0 +1,48 @@
+{
+  "name": "@f2e-spec-next/markdownlint-config",
+  "version": "0.1.0",
+  "description": "面向现代前端工程的 Markdownlint 共享文档规范配置",
+  "keywords": [
+    "markdownlint",
+    "markdownlint-config",
+    "markdown",
+    "f2e-spec-next"
+  ],
+  "homepage": "https://github.com/huangjunsen0406/f2e-spec-next#readme",
+  "bugs": {
+    "url": "https://github.com/huangjunsen0406/f2e-spec-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git",
+    "directory": "packages/markdownlint-config"
+  },
+  "license": "MIT",
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
+  "exports": {
+    ".": "./index.json"
+  },
+  "main": "./index.json",
+  "files": [
+    "index.json",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "echo \"markdownlint-config 为静态 JSON，无需编译\"",
+    "test": "vitest run",
+    "typecheck": "echo \"markdownlint-config 为静态 JSON，跳过类型检查\""
+  },
+  "devDependencies": {
+    "markdownlint": "^0.38.0"
+  },
+  "peerDependencies": {
+    "markdownlint": ">=0.34.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
