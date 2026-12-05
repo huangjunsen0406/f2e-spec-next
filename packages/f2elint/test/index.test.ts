@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import f2elint from '../src/index.js';
+import f2elint, { isValidPackageName } from '../src/index.js';
 
 describe('@f2e-spec-next/f2elint', () => {
   let tempDir: string;
@@ -16,6 +16,7 @@ describe('@f2e-spec-next/f2elint', () => {
           name: 'demo-app',
           version: '1.0.0',
           devDependencies: {
+            '@f2e-spec-next/eslint-config': '^0.1.0',
             tslint: '^6.0.0',
           },
         },
@@ -65,6 +66,9 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(pkg.prettier).toBe('@f2e-spec-next/prettier-config');
     expect(pkg.commitlint.extends).toEqual(['@f2e-spec-next/commitlint-config']);
     expect(pkg['lint-staged']).toBeDefined();
+
+    const settings = JSON.parse(readFileSync(join(tempDir, '.vscode/settings.json'), 'utf-8'));
+    expect(settings['editor.defaultFormatter']).toBe('esbenp.prettier-vscode');
   });
 
   it('支持 Base + Oxfmt + Stylelint（未启用 Prettier 时不注入 stylelint-prettier）', async () => {
@@ -85,5 +89,53 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(pkg.devDependencies['@f2e-spec-next/oxfmt-config']).toBeDefined();
     expect(pkg.devDependencies.oxfmt).toBeDefined();
     expect(pkg.scripts['lint:fix']).toContain('oxfmt --write .');
+  });
+
+  it('支持通过包名初始化自定义社区 ESLint 预设，且不混装内置 eslint-config', async () => {
+    await f2elint(tempDir, {
+      template: 'custom',
+      eslintPkg: '@antfu/eslint-config',
+      prettier: false,
+      stylelint: false,
+      lintStaged: true,
+      commitlint: true,
+      disableLog: true,
+      bumpDependencies: false,
+    });
+
+    const eslintConfig = readFileSync(join(tempDir, 'eslint.config.mjs'), 'utf-8');
+    expect(eslintConfig).toContain("import customConfig from '@antfu/eslint-config'");
+    expect(eslintConfig).toContain("typeof customConfig === 'function'");
+
+    const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
+    expect(pkg.devDependencies['@antfu/eslint-config']).toBe('latest');
+    expect(pkg.devDependencies['@f2e-spec-next/eslint-config']).toBeUndefined();
+    expect(pkg.devDependencies.eslint).toBeDefined();
+
+    const settings = JSON.parse(readFileSync(join(tempDir, '.vscode/settings.json'), 'utf-8'));
+    expect(settings['editor.defaultFormatter']).toBeUndefined();
+  });
+
+  it('custom 模式未提供或提供非法包名时抛出明确错误', async () => {
+    expect(isValidPackageName('@antfu/eslint-config')).toBe(true);
+    expect(isValidPackageName('eslint-config-standard')).toBe(true);
+    expect(isValidPackageName('Bad Package Name!')).toBe(false);
+
+    await expect(
+      f2elint(tempDir, {
+        template: 'custom',
+        disableLog: true,
+        bumpDependencies: false,
+      }),
+    ).rejects.toThrow('必须通过 eslintPkg 指定社区 ESLint 配置包名');
+
+    await expect(
+      f2elint(tempDir, {
+        template: 'custom',
+        eslintPkg: 'Invalid Pkg!!',
+        disableLog: true,
+        bumpDependencies: false,
+      }),
+    ).rejects.toThrow('无效的 npm 包名');
   });
 });
