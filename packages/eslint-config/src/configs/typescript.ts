@@ -8,9 +8,7 @@ const typescript: Linter.Config[] = tseslint.config({
   extends: [tseslint.configs.recommended],
   languageOptions: {
     parserOptions: {
-      projectService: {
-        allowDefaultProject: ['*.ts', '*.mts', '*.cts'],
-      },
+      projectService: true,
       ecmaFeatures: {
         jsx: true,
         globalReturn: true,

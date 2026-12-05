@@ -19,6 +19,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preinstall": "npx only-allow pnpm",
+    "lint": "eslint .",
+    "lint:fix": "prettier --write . && eslint --fix .",
     "prepare": "husky",
     "release": "pnpm build && changeset publish",
     "test": "vitest run",
@@ -37,6 +39,7 @@
     }
   },
   "lint-staged": {
+    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": "eslint --fix",
     "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "prettier --write"
   },
   "prettier": "@f2e-spec-next/prettier-config",
@@ -44,8 +47,12 @@
     "@changesets/cli": "^2.29.4",
     "@commitlint/cli": "^20.4.4",
     "@commitlint/config-conventional": "^20.4.4",
+    "@f2e-spec-next/eslint-config": "workspace:^",
     "@f2e-spec-next/prettier-config": "workspace:^",
     "@types/node": "^22.15.0",
+    "eslint": "^9.34.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "prettier": "^3.6.2",
