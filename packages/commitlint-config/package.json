@@ -1,6 +1,6 @@
 {
   "name": "@f2e-spec-next/commitlint-config",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向现代前端工程的 Commitlint 共享提交规范配置（纯 ESM）",
   "keywords": [
     "commitlint",
