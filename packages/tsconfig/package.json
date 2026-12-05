@@ -1,6 +1,6 @@
 {
   "name": "@f2e-spec-next/tsconfig",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向现代前端与 Node.js 工程的 TypeScript 共享配置预设",
   "keywords": [
     "tsconfig",
