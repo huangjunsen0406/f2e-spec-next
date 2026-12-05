@@ -16,6 +16,9 @@
   "scripts": {
     "build": "pnpm -r --sort --stream run build",
     "changeset": "changeset",
+    "docs:build": "vitepress build docs",
+    "docs:dev": "vitepress dev docs",
+    "docs:preview": "vitepress preview docs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preinstall": "npx only-allow pnpm",
@@ -57,6 +60,7 @@
     "lint-staged": "^16.1.5",
     "prettier": "^3.6.2",
     "typescript": "^5.9.2",
+    "vitepress": "^1.6.3",
     "vitest": "^3.2.4"
   },
   "engines": {
