@@ -1,0 +1,52 @@
+{
+  "name": "@f2e-spec-next/prettier-config",
+  "version": "0.1.0",
+  "description": "面向现代前端工程的 Prettier 共享格式化配置（纯 ESM）",
+  "keywords": [
+    "prettier",
+    "prettier-config",
+    "f2e-spec-next",
+    "code-formatting"
+  ],
+  "homepage": "https://github.com/huangjunsen0406/f2e-spec-next#readme",
+  "bugs": {
+    "url": "https://github.com/huangjunsen0406/f2e-spec-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git",
+    "directory": "packages/prettier-config"
+  },
+  "license": "MIT",
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "prettier-plugin-packagejson": "^2.5.10"
+  },
+  "peerDependencies": {
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

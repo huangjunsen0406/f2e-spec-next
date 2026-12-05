@@ -1,7 +1,6 @@
 {
   "name": "f2e-spec-next",
   "private": true,
-  "type": "module",
   "description": "面向现代前端工程的编码规范与脚手架工具集（基于 alibaba/f2e-spec 最新架构）",
   "homepage": "https://huangjunsen0406.github.io/f2e-spec-next/",
   "bugs": {
@@ -11,24 +10,21 @@
     "type": "git",
     "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git"
   },
-  "author": "Huangjunsen <951434130@qq.com>",
   "license": "MIT",
-  "engines": {
-    "node": ">=20.19.0",
-    "pnpm": ">=10.0.0"
-  },
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
   "scripts": {
+    "build": "pnpm -r --sort --stream run build",
+    "changeset": "changeset",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "preinstall": "npx only-allow pnpm",
     "prepare": "husky",
-    "build": "pnpm -r --sort --stream run build",
+    "release": "pnpm build && changeset publish",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --stream run typecheck",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "version-packages": "changeset version"
   },
   "commitlint": {
     "extends": [
@@ -43,15 +39,21 @@
   "lint-staged": {
     "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "prettier --write"
   },
+  "prettier": "@f2e-spec-next/prettier-config",
   "devDependencies": {
     "@changesets/cli": "^2.29.4",
     "@commitlint/cli": "^20.4.4",
     "@commitlint/config-conventional": "^20.4.4",
+    "@f2e-spec-next/prettier-config": "workspace:^",
     "@types/node": "^22.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.5",
     "prettier": "^3.6.2",
     "typescript": "^5.9.2",
     "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=10.0.0"
   }
 }
