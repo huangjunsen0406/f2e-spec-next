@@ -19,7 +19,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
 
   program
     .argument('[project]', '项目根目录路径', '.')
-    .option('--template <template>', '测试模板类型（base / web / react / preact）', 'base')
+    .option('--template <template>', '测试模板类型（base / web / react / vue / preact）', 'base')
     .action(async (project: string, opts) => {
       await f2etest(project, opts);
     });
@@ -54,6 +54,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
       message: '🧰 选择 Vitest 测试预设',
       options: [
         { value: 'react', label: 'React (happy-dom + @testing-library/react)' },
+        { value: 'vue', label: 'Vue 3 (happy-dom + @vitejs/plugin-vue + @vue/test-utils)' },
         { value: 'web', label: 'Web DOM (happy-dom + @testing-library/dom)' },
         { value: 'preact', label: 'Preact (happy-dom + @testing-library/preact)' },
         { value: 'base', label: 'Node / Library (node 环境)' },

@@ -3,7 +3,7 @@ import { init } from 'init-roll';
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export type TemplateType = 'base' | 'web' | 'react' | 'preact';
+export type TemplateType = 'base' | 'web' | 'react' | 'vue' | 'preact';
 
 export interface F2etestOptions {
   template?: TemplateType;
@@ -36,6 +36,10 @@ export default async function f2etest(
     case 'react':
       await initTemplate('web');
       await initTemplate('react');
+      break;
+    case 'vue':
+      await initTemplate('web');
+      await initTemplate('vue');
       break;
     case 'web':
       await initTemplate('web');

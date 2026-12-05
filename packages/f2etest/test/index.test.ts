@@ -56,4 +56,18 @@ describe('@f2e-spec-next/f2etest', () => {
     expect(pkg.devDependencies['@testing-library/dom']).toBeDefined();
     expect(pkg.devDependencies['@testing-library/react']).toBeDefined();
   });
+
+  it('vue 模板挂载 @vitejs/plugin-vue 并合并 @vue/test-utils 依赖', async () => {
+    await f2etest(tempDir, { template: 'vue', disableLog: true, bumpDependencies: false });
+
+    const vitestConfig = readFileSync(join(tempDir, 'vitest.config.ts'), 'utf-8');
+    expect(vitestConfig).toContain("import vue from '@vitejs/plugin-vue'");
+    expect(vitestConfig).toContain('plugins: [vue()]');
+    expect(vitestConfig).toContain("environment: 'happy-dom'");
+
+    const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
+    expect(pkg.devDependencies['happy-dom']).toBeDefined();
+    expect(pkg.devDependencies['@vitejs/plugin-vue']).toBeDefined();
+    expect(pkg.devDependencies['@vue/test-utils']).toBeDefined();
+  });
 });
