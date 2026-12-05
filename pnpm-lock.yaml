@@ -134,6 +134,24 @@ importers:
         specifier: ^1.4.0
         version: 1.4.0(supports-color@10.2.2)
 
+  packages/f2etest:
+    dependencies:
+      '@clack/prompts':
+        specifier: ^0.10.0
+        version: 0.10.1
+      '@f2e-spec-next/prettier-config':
+        specifier: workspace:^
+        version: link:../prettier-config
+      chalk:
+        specifier: ^5.4.1
+        version: 5.6.2
+      commander:
+        specifier: ^13.1.0
+        version: 13.1.0
+      init-roll:
+        specifier: ^1.4.0
+        version: 1.4.0(supports-color@10.2.2)
+
   packages/markdownlint-config:
     devDependencies:
       markdownlint:
