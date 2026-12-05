@@ -1,6 +1,6 @@
 {
   "name": "@f2e-spec-next/f2elint",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "面向现代前端工程的规范一键初始化脚手架（ESLint 9 / Stylelint 17 / Prettier 3 / Oxfmt / Husky / Commitlint）",
   "keywords": [
     "f2elint",
