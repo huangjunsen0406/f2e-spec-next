@@ -2,17 +2,6 @@ import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
 import { base, react, vue } from '../src/index.js';
 
-const withVirtualProject = {
-  files: ['**/*.{ts,tsx}'],
-  languageOptions: {
-    parserOptions: {
-      projectService: {
-        allowDefaultProject: ['virtual-*.ts', 'virtual-*.tsx'],
-      },
-    },
-  },
-};
-
 describe('@f2e-spec-next/eslint-config', () => {
   it('base 预设校验 JavaScript：合法代码通过，违规代码报错', async () => {
     const eslint = new ESLint({
@@ -37,7 +26,7 @@ describe('@f2e-spec-next/eslint-config', () => {
   it('base 预设校验 TypeScript：合法代码通过，违规代码报错', async () => {
     const eslint = new ESLint({
       overrideConfigFile: true,
-      overrideConfig: [...base, withVirtualProject],
+      overrideConfig: base,
     });
 
     const [valid] = await eslint.lintText(
@@ -58,7 +47,7 @@ describe('@f2e-spec-next/eslint-config', () => {
   it('react 预设校验 TSX：合法组件通过，违规 Hooks 与 JSX 报错', async () => {
     const eslint = new ESLint({
       overrideConfigFile: true,
-      overrideConfig: [...react, withVirtualProject],
+      overrideConfig: react,
     });
 
     const [valid] = await eslint.lintText(
@@ -145,5 +134,20 @@ describe('@f2e-spec-next/eslint-config', () => {
     expect(badSetupRules).toContain('vue/define-props-declaration');
     expect(badSetupRules).toContain('vue/no-ref-object-reactivity-loss');
     expect(badSetupRules).toContain('vue/require-typed-ref');
+  });
+
+  it('base 预设默认允许根目录 TS 配置文件（如 vitest.config.ts）脱离 tsconfig 校验', async () => {
+    const eslint = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: base,
+    });
+
+    const [result] = await eslint.lintText(
+      'export default {\n  test: {\n    globals: true,\n  },\n};\n',
+      {
+        filePath: 'vitest.config.ts',
+      },
+    );
+    expect(result.errorCount).toBe(0);
   });
 });

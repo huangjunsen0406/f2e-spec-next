@@ -57,14 +57,14 @@
 3. **检查 `tsconfig.json`**：确认继承了 `@f2e-spec-next/tsconfig/vue.json`，并且 `include` 包含了 `**/*.vue`；
 4. **类型校验命令**：Vue 模板类型校验请使用 `vue-tsc --noEmit`（普通 `tsc --noEmit` 无法解析 `.vue` 模板）。
 
-## 6. TypeScript ESLint 报 `was not found by the project service`？
+## 6. 自定义开启 TypeScript `projectService` 后报 `was not found by the project service`？
 
-**原因**：`@f2e-spec-next/eslint-config` 的 TypeScript 规则启用了 `typescript-eslint` v8 的 `projectService: true`（基于项目的 `tsconfig.json` 进行类型感知解析）。当你在项目里新建了不在 `tsconfig.json` `include` 范围内的 `.ts` / `.mts` 文件（例如 `docs/.vitepress/config.mts` 或独立脚本目录）时，ESLint 会提示找不到对应的 tsconfig。
+**说明**：`@f2e-spec-next/eslint-config` 从 `0.2.1` 起默认采用轻量纯 AST 解析，不再强依赖 `projectService`，因此 `vitest.config.ts`、`vite.config.ts` 等根目录配置开箱即过。如果你在业务项目或自定义社区包中手动启用了 `projectService: true`（类型感知规则）并遇到此报错：
 
 **解决方法**（二选一）：
 
-- **推荐**：在该子目录下放一个轻量的 `tsconfig.json`（例如 `docs/.vitepress/tsconfig.json`，`include: ["./**/*.mts", "./**/*.ts"]`），让 `projectService` 自动就近匹配；
-- 或在根目录 `eslint.config.mjs` 的 `ignores` 中忽略无需校验的生成产物目录。
+- 升级 `@f2e-spec-next/eslint-config` 至 `>= 0.2.1`，或在对应子目录下放一个轻量的 `tsconfig.json`（如 `docs/.vitepress/tsconfig.json`）；
+- 或在根目录 `eslint.config.mjs` 的 `ignores` 中忽略无需类型感知校验的配置文件与生成产物目录。
 
 ## 7. Husky v9 的 Git 钩子（`pre-commit` / `commit-msg`）没有触发？
 

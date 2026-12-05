@@ -8,7 +8,6 @@ const typescript: Linter.Config[] = tseslint.config({
   extends: [tseslint.configs.recommended],
   languageOptions: {
     parserOptions: {
-      projectService: true,
       ecmaFeatures: {
         jsx: true,
         globalReturn: true,
@@ -45,8 +44,8 @@ const typescript: Linter.Config[] = tseslint.config({
     '@typescript-eslint/consistent-type-definitions': ['warn', 'interface'],
     'default-param-last': 'off',
     '@typescript-eslint/default-param-last': 'off',
-    'dot-notation': 'off',
-    '@typescript-eslint/dot-notation': 'error',
+    'dot-notation': 'error',
+    '@typescript-eslint/dot-notation': 'off',
     '@typescript-eslint/explicit-function-return-type': 'off',
     '@typescript-eslint/explicit-member-accessibility': ['warn', { accessibility: 'no-public' }],
     '@typescript-eslint/explicit-module-boundary-types': 'off',
@@ -169,7 +168,7 @@ const typescript: Linter.Config[] = tseslint.config({
     '@typescript-eslint/promise-function-async': 'off',
     'require-await': 'off',
     '@typescript-eslint/require-await': 'off',
-    '@typescript-eslint/restrict-plus-operands': 'warn',
+    '@typescript-eslint/restrict-plus-operands': 'off',
     '@typescript-eslint/restrict-template-expressions': 'off',
     '@typescript-eslint/return-await': 'off',
     '@typescript-eslint/strict-boolean-expressions': 'off',

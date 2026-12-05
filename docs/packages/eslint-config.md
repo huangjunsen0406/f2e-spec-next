@@ -64,7 +64,7 @@ export default [...base, skipFormatting];
 ## 核心规则设计原则
 
 1. **自动读取 `.gitignore`**：内置 `eslint-config-flat-gitignore`，无需重复在 ESLint 中维护一份 `dist` / `coverage` / `node_modules` 忽略清单。
-2. **TypeScript `projectService: true`**：针对 `**/*.{cts,mts,ts,tsx}` 自动启用 `typescript-eslint` v8 的 Project Service，零手动配置即可获得精准的类型解析能力。
+2. **轻量高速 TypeScript 校验**：基于 `typescript-eslint` v8 纯 AST 解析，默认不强依赖 `projectService`，开箱兼容根目录 `vitest.config.ts` / `vite.config.ts` / `oxfmt.config.ts` 等不在业务 `tsconfig.json` 中的配置文件，运行速度更快；类型检查统一交给原生 `tsc --noEmit` / `vue-tsc --noEmit`。
 3. **实用主义降噪**：
    - 关闭过于死板、收益低的规则（如 `@typescript-eslint/no-explicit-any`、`@typescript-eslint/explicit-function-return-type`、`vue/multi-word-component-names`、`react/react-in-jsx-scope`）；
    - 对真正会导致运行时 Bug 的规则保持 `error`（如 `react-hooks/rules-of-hooks`、`vue/no-ref-object-reactivity-loss`、`@typescript-eslint/no-unused-vars`、`@typescript-eslint/no-shadow`）。
