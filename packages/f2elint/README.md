@@ -18,9 +18,9 @@ npx @f2e-spec-next/f2elint@latest
 # React + Stylelint + Prettier + 提交卡点
 npx @f2e-spec-next/f2elint@latest . --template react --stylelint --prettier --lint-staged --commitlint
 
-# Vue 3 (<script setup lang="ts">) + Stylelint + Prettier + 提交卡点
-npx @f2e-spec-next/f2elint@latest . --template vue --stylelint --prettier --lint-staged --commitlint
+# Vue 3 (<script setup lang="ts">) + Stylelint + Prettier + VS Code 快捷片段 + 提交卡点
+npx @f2e-spec-next/f2elint@latest . --template vue --snippets vue --stylelint --prettier --lint-staged --commitlint
 
-# 自定义社区 ESLint 配置包（如 @antfu/eslint-config）
-npx @f2e-spec-next/f2elint@latest . --template custom --eslint-pkg @antfu/eslint-config --lint-staged --commitlint
+# 自定义社区 ESLint 配置包（如 @antfu/eslint-config），同时启用 Vue + React 快捷片段
+npx @f2e-spec-next/f2elint@latest . --template custom --eslint-pkg @antfu/eslint-config --snippets vue,react --lint-staged --commitlint
 ```

@@ -2,7 +2,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import f2elint, { isValidPackageName } from '../src/index.js';
+import f2elint, { isValidPackageName, parseSnippetsOption } from '../src/index.js';
 
 describe('@f2e-spec-next/f2elint', () => {
   let tempDir: string;
@@ -173,5 +173,35 @@ describe('@f2e-spec-next/f2elint', () => {
         bumpDependencies: false,
       }),
     ).rejects.toThrow('无效的 npm 包名');
+  });
+
+  it('支持按需多选生成 .vscode/f2e-spec-next.code-snippets 快捷代码片段', async () => {
+    expect(parseSnippetsOption('vue,react')).toEqual(['vue', 'react']);
+    expect(() => parseSnippetsOption('angular')).toThrow('不支持的代码片段类型');
+
+    // 未勾选时不生成文件
+    await f2elint(tempDir, {
+      template: 'base',
+      disableLog: true,
+      bumpDependencies: false,
+    });
+    expect(existsSync(join(tempDir, '.vscode/f2e-spec-next.code-snippets'))).toBe(false);
+
+    // 勾选 Vue + React 时合并写入全部 8 个规范片段
+    await f2elint(tempDir, {
+      template: 'vue',
+      snippets: ['vue', 'react'],
+      disableLog: true,
+      bumpDependencies: false,
+    });
+    const snippetsPath = join(tempDir, '.vscode/f2e-spec-next.code-snippets');
+    expect(existsSync(snippetsPath)).toBe(true);
+
+    const snippetsJson = JSON.parse(readFileSync(snippetsPath, 'utf-8'));
+    expect(Object.keys(snippetsJson)).toHaveLength(8);
+    expect(snippetsJson['Vue 3 Script Setup Base (CSS)'].prefix).toEqual(['vbase', 'v3']);
+    expect(snippetsJson['Vue 3 Script Setup Base (CSS)'].body[0]).toBe('<script setup lang="ts">');
+    expect(snippetsJson['React Functional Component'].prefix).toBe('rfc');
+    expect(snippetsJson['React Custom Hook'].prefix).toBe('rhook');
   });
 });

@@ -1,14 +1,24 @@
 #!/usr/bin/env node
 
-import { cancel, confirm, intro, isCancel, outro, select, spinner, text } from '@clack/prompts';
+import {
+  cancel,
+  confirm,
+  intro,
+  isCancel,
+  multiselect,
+  outro,
+  select,
+  spinner,
+  text,
+} from '@clack/prompts';
 import chalk from 'chalk';
 import { Command } from 'commander';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import f2elint, { isValidPackageName } from './index.js';
+import f2elint, { isValidPackageName, parseSnippetsOption } from './index.js';
 import { runCommand } from './private/runCommand.js';
-import type { TemplateType } from './types.js';
+import type { SnippetType, TemplateType } from './types.js';
 
 const currentDir = dirname(fileURLToPath(import.meta.url));
 const packageJson = JSON.parse(readFileSync(join(currentDir, '../package.json'), 'utf-8')) as {
@@ -22,13 +32,17 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
     .argument('[project]', '项目根目录路径', '.')
     .option('--template <template>', '预设模板类型（base / react / vue / custom）', 'react')
     .option('--eslint-pkg <pkg>', '自定义社区 ESLint 配置包名（配合 --template custom 使用）')
+    .option('--snippets <list>', '写入 .vscode 快捷代码片段（如 vue、react 或 vue,react）')
     .option('--stylelint', '启用 Stylelint 17 样式检查', false)
     .option('--prettier', '启用 Prettier 3 代码格式化', false)
     .option('--oxfmt', '启用 Oxfmt 高性能代码格式化', false)
     .option('--lint-staged', '启用 Husky + lint-staged 提交卡点', false)
     .option('--commitlint', '启用 Commitlint 提交信息检查', false)
     .action(async (project: string, opts) => {
-      await f2elint(project, opts);
+      await f2elint(project, {
+        ...opts,
+        snippets: parseSnippetsOption(opts.snippets as string | undefined),
+      });
     });
 
   program.helpOption('-h, --help', '显示帮助信息');
@@ -131,6 +145,34 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
       process.exit(0);
     }
 
+    const defaultSnippets: SnippetType[] = [];
+    if (template === 'vue' || template === 'react') {
+      defaultSnippets.push(template);
+    }
+
+    const snippets = await multiselect<SnippetType>({
+      message: '🧩 选择要写入 .vscode 的快捷代码片段（空格勾选/取消，回车确认）',
+      options: [
+        {
+          value: 'vue',
+          label: 'Vue 3 (<script setup lang="ts">)',
+          hint: 'vbase / vbase-scss / vbase-props / vbase-model',
+        },
+        {
+          value: 'react',
+          label: 'React + TypeScript',
+          hint: 'rfc / rfcp / rfcd / rhook',
+        },
+      ],
+      initialValues: defaultSnippets,
+      required: false,
+    });
+
+    if (isCancel(snippets)) {
+      cancel('👋 已取消');
+      process.exit(0);
+    }
+
     let lintStaged = false;
     let commitlint = false;
 
@@ -163,6 +205,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
       await f2elint(projectPath, {
         template,
         eslintPkg,
+        snippets,
         stylelint,
         prettier: formatter === 'prettier',
         oxfmt: formatter === 'oxfmt',

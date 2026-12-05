@@ -2,9 +2,11 @@ import prettier from '@f2e-spec-next/prettier-config';
 import { init } from 'init-roll';
 import { dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { F2elintOptions, TemplateType } from './types.js';
+import { parseSnippetsOption, writeVsCodeSnippets } from './snippets/index.js';
+import type { F2elintOptions, SnippetType, TemplateType } from './types.js';
 
-export type { F2elintOptions, TemplateType };
+export { parseSnippetsOption };
+export type { F2elintOptions, SnippetType, TemplateType };
 
 const NPM_PKG_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
 
@@ -20,6 +22,7 @@ export default async function f2elint(
   const currentDir = dirname(fileURLToPath(import.meta.url));
   const template: TemplateType = options.template || 'base';
   const eslintPkg = options.eslintPkg?.trim() || '';
+  const snippets = parseSnippetsOption(options.snippets);
 
   if (template === 'custom' && !isValidPackageName(eslintPkg)) {
     throw new Error(
@@ -67,4 +70,6 @@ export default async function f2elint(
   if (normalizedOptions.commitlint) {
     await initTemplate('commitlint');
   }
+
+  writeVsCodeSnippets(projectFullPath, snippets);
 }
