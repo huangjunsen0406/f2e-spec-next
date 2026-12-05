@@ -1,0 +1,8 @@
+packages:
+  - 'packages/*'
+  - '!**/test/**'
+  - '!**/tests/**'
+  - '!**/fixtures/**'
+allowBuilds:
+  esbuild: true
+  husky: true
