@@ -6,6 +6,12 @@ import type { F2elintOptions, TemplateType } from './types.js';
 
 export type { F2elintOptions, TemplateType };
 
+const NPM_PKG_NAME_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
+
+export function isValidPackageName(name: string): boolean {
+  return NPM_PKG_NAME_RE.test(name.trim());
+}
+
 export default async function f2elint(
   project: string,
   options: F2elintOptions = {},
@@ -13,12 +19,19 @@ export default async function f2elint(
   const projectFullPath = isAbsolute(project) ? project : join(process.cwd(), project);
   const currentDir = dirname(fileURLToPath(import.meta.url));
   const template: TemplateType = options.template || 'base';
+  const eslintPkg = options.eslintPkg?.trim() || '';
 
-  const normalizedOptions: Required<Omit<F2elintOptions, 'disableLog' | 'bumpDependencies'>> & {
-    disableLog?: boolean;
-    bumpDependencies?: boolean;
-  } = {
+  if (template === 'custom' && !isValidPackageName(eslintPkg)) {
+    throw new Error(
+      eslintPkg
+        ? `无效的 npm 包名：「${eslintPkg}」，请输入合法的社区 ESLint 配置包名`
+        : '当 template 为 custom 时，必须通过 eslintPkg 指定社区 ESLint 配置包名',
+    );
+  }
+
+  const normalizedOptions = {
     template,
+    eslintPkg,
     stylelint: Boolean(options.stylelint),
     prettier: Boolean(options.prettier),
     oxfmt: Boolean(options.oxfmt),

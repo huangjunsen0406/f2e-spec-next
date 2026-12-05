@@ -2,6 +2,7 @@
   "commitlint": null,
   "devDependencies": {
     "@commitlint/cli": null,
+    "@f2e-spec-next/eslint-config": null,
     "@typescript-eslint/eslint-plugin": null,
     "@typescript-eslint/parser": null,
     "eslint-config-airbnb-base": null,

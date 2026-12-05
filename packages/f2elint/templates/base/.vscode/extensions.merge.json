@@ -1,8 +1,8 @@
 {
   "recommendations": [
     "dbaeumer.vscode-eslint",
-    "editorconfig.editorconfig",
-    "esbenp.prettier-vscode",
-    "stylelint.vscode-stylelint"
+    "editorconfig.editorconfig"<% if (prettier) { %>,
+    "esbenp.prettier-vscode"<% } %><% if (stylelint) { %>,
+    "stylelint.vscode-stylelint"<% } %>
   ]
 }

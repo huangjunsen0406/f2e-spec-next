@@ -2,8 +2,8 @@ build/
 coverage/
 dist/
 node_modules/
-.vitepress/cache/
-.vitepress/dist/
+**/.vitepress/cache/
+**/.vitepress/dist/
 *.min.css
 *.min.js
 *.tsbuildinfo

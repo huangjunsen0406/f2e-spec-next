@@ -3,8 +3,8 @@
     "lint": "eslint .<% if (stylelint) { %> && stylelint --allow-empty-input \"**/*.{css,less,scss}\"<% } %>",
     "lint:fix": "<% if (oxfmt) { %>oxfmt --write . && <% } else if (prettier) { %>prettier --write . && <% } %>eslint --fix .<% if (stylelint) { %> && stylelint --allow-empty-input --fix \"**/*.{css,less,scss}\"<% } %>"
   },
-  "devDependencies": {
-    "@f2e-spec-next/eslint-config": "^0.1.0",
+  "devDependencies": {<% if (template !== 'custom') { %>
+    "@f2e-spec-next/eslint-config": "^0.1.0",<% } %>
     "eslint": "^9.34.0"
   }
 }

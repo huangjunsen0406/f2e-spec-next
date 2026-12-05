@@ -1,7 +1,9 @@
-export type TemplateType = 'base' | 'react';
+export type TemplateType = 'base' | 'react' | 'custom';
 
 export interface F2elintOptions {
   template?: TemplateType;
+  /** 当 template 为 custom 时指定的社区 ESLint 配置包名（如 @antfu/eslint-config） */
+  eslintPkg?: string;
   stylelint?: boolean;
   prettier?: boolean;
   oxfmt?: boolean;

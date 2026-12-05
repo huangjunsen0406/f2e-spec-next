@@ -6,7 +6,7 @@ import { Command } from 'commander';
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import f2elint from './index.js';
+import f2elint, { isValidPackageName } from './index.js';
 import { runCommand } from './private/runCommand.js';
 import type { TemplateType } from './types.js';
 
@@ -20,7 +20,8 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
 
   program
     .argument('[project]', '项目根目录路径', '.')
-    .option('--template <template>', '预设模板类型（base / react）', 'react')
+    .option('--template <template>', '预设模板类型（base / react / custom）', 'react')
+    .option('--eslint-pkg <pkg>', '自定义社区 ESLint 配置包名（配合 --template custom 使用）')
     .option('--stylelint', '启用 Stylelint 17 样式检查', false)
     .option('--prettier', '启用 Prettier 3 代码格式化', false)
     .option('--oxfmt', '启用 Oxfmt 高性能代码格式化', false)
@@ -58,16 +59,40 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
     const isGitRoot = existsSync(join(projectPath, '.git'));
 
     const template = await select<TemplateType>({
-      message: '🧰 选择 ESLint 预设模板',
+      message: '🧰 选择 ESLint 规范预设',
       options: [
-        { value: 'react', label: 'React + TypeScript' },
-        { value: 'base', label: 'Base (JavaScript / TypeScript)' },
+        { value: 'react', label: 'React + TypeScript（@f2e-spec-next/eslint-config）' },
+        { value: 'base', label: 'Base JS / TS（@f2e-spec-next/eslint-config）' },
+        { value: 'custom', label: '自定义社区包（手动输入任意 npm 包名）' },
       ],
     });
 
     if (isCancel(template)) {
       cancel('👋 已取消');
       process.exit(0);
+    }
+
+    let eslintPkg: string | undefined;
+    if (template === 'custom') {
+      const customInput = await text({
+        message: '📦 请输入社区 ESLint 配置包名（例如 @antfu/eslint-config）',
+        placeholder: '@antfu/eslint-config',
+        validate: (value) => {
+          if (!value || !value.trim()) {
+            return '配置包名不能为空！';
+          }
+          if (!isValidPackageName(value)) {
+            return '请输入合法的 npm 包名（例如 @antfu/eslint-config）';
+          }
+          return undefined;
+        },
+      });
+
+      if (isCancel(customInput)) {
+        cancel('👋 已取消');
+        process.exit(0);
+      }
+      eslintPkg = customInput.trim();
     }
 
     const stylelint = await confirm({
@@ -79,13 +104,25 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
       process.exit(0);
     }
 
+    const formatterMessage =
+      template === 'custom'
+        ? '✨ 选择代码格式化工具（若所选社区包自带格式化，建议选「暂不启用」）'
+        : '✨ 选择代码格式化工具';
+
     const formatter = await select<'prettier' | 'oxfmt' | 'none'>({
-      message: '✨ 选择代码格式化工具',
-      options: [
-        { value: 'prettier', label: 'Prettier 3（生态最完善）' },
-        { value: 'oxfmt', label: 'Oxfmt（Oxc Rust 高性能格式化）' },
-        { value: 'none', label: '暂不启用' },
-      ],
+      message: formatterMessage,
+      options:
+        template === 'custom'
+          ? [
+              { value: 'none', label: '暂不启用（避免与社区包内置格式化冲突）' },
+              { value: 'prettier', label: 'Prettier 3（生态最完善）' },
+              { value: 'oxfmt', label: 'Oxfmt（Oxc Rust 高性能格式化）' },
+            ]
+          : [
+              { value: 'prettier', label: 'Prettier 3（生态最完善）' },
+              { value: 'oxfmt', label: 'Oxfmt（Oxc Rust 高性能格式化）' },
+              { value: 'none', label: '暂不启用' },
+            ],
     });
 
     if (isCancel(formatter)) {
@@ -124,6 +161,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
     try {
       await f2elint(projectPath, {
         template,
+        eslintPkg,
         stylelint,
         prettier: formatter === 'prettier',
         oxfmt: formatter === 'oxfmt',

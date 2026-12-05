@@ -15,11 +15,11 @@ npx @f2e-spec-next/f2elint@latest
 
 交互式引导将帮助你按需配置：
 
-- ESLint 9 Flat Config（`base` / `react`）
-- Stylelint 17（支持 CSS / Less / SCSS）
-- 代码格式化工具（Prettier 3 或 Oxfmt）
-- Husky v9 + Lint-Staged + Commitlint 提交卡点
-- VS Code 保存自动格式化与推荐扩展
+- **ESLint 9 Flat Config**：内置 `base` / `react`，或选择「自定义社区包」输入任意 npm 包名（如 `@antfu/eslint-config`、`@sxzz/eslint-config` 或团队私有包）
+- **Stylelint 17**：支持 CSS / Less / SCSS
+- **代码格式化**：Prettier 3 / Oxfmt（选社区包且其自带格式化时可选择跳过，避免冲突）
+- **Git 提交卡点**：Husky v9 + Lint-Staged + Commitlint
+- **VS Code 集成**：保存自动修复与推荐插件
 
 ## 一键初始化 Vitest 测试环境
 
