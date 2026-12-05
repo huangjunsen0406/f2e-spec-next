@@ -1,6 +1,6 @@
 {
   "name": "@f2e-spec-next/eslint-config",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "面向现代前端工程的 ESLint 9+ Flat Config 共享规范配置（纯 ESM）",
   "keywords": [
     "eslint",
