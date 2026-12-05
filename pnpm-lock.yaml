@@ -39,6 +39,25 @@ importers:
         specifier: ^3.2.4
         version: 3.2.7(@types/node@22.20.7)(jiti@2.6.1)(supports-color@10.2.2)(yaml@2.9.1)
 
+  packages/commitlint-config:
+    dependencies:
+      '@commitlint/cli':
+        specifier: '>=19.0.0'
+        version: 20.5.3(@types/node@22.20.7)(conventional-commits-parser@6.4.0)(typescript@5.9.3)
+      conventional-changelog-conventionalcommits:
+        specifier: ^9.3.0
+        version: 9.3.1
+    devDependencies:
+      '@commitlint/lint':
+        specifier: ^20.4.4
+        version: 20.5.3
+      '@commitlint/load':
+        specifier: ^20.4.4
+        version: 20.5.3(@types/node@22.20.7)(typescript@5.9.3)
+      '@commitlint/types':
+        specifier: ^20.4.4
+        version: 20.5.0
+
   packages/oxfmt-config:
     devDependencies:
       oxfmt:

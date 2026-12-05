@@ -1,0 +1,57 @@
+{
+  "name": "@f2e-spec-next/commitlint-config",
+  "version": "0.1.0",
+  "description": "面向现代前端工程的 Commitlint 共享提交规范配置（纯 ESM）",
+  "keywords": [
+    "commitlint",
+    "commitlint-config",
+    "conventional-commits",
+    "f2e-spec-next"
+  ],
+  "homepage": "https://github.com/huangjunsen0406/f2e-spec-next#readme",
+  "bugs": {
+    "url": "https://github.com/huangjunsen0406/f2e-spec-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git",
+    "directory": "packages/commitlint-config"
+  },
+  "license": "MIT",
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "conventional-changelog-conventionalcommits": "^9.3.0"
+  },
+  "devDependencies": {
+    "@commitlint/lint": "^20.4.4",
+    "@commitlint/load": "^20.4.4",
+    "@commitlint/types": "^20.4.4"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": ">=19.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
