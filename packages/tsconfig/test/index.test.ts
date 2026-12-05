@@ -42,4 +42,12 @@ describe('@f2e-spec-next/tsconfig', () => {
     expect(options.strict).toBe(true);
     expect(options.jsx).toBe(ts.JsxEmit.ReactJSX);
   });
+
+  it('vue.json 继承 web.json 并开启 preserve JSX 与 verbatimModuleSyntax', () => {
+    const options = parsePreset('vue.json');
+    expect(options.strict).toBe(true);
+    expect(options.jsx).toBe(ts.JsxEmit.Preserve);
+    expect(options.verbatimModuleSyntax).toBe(true);
+    expect(options.moduleDetection).toBe(ts.ModuleDetectionKind.Force);
+  });
 });

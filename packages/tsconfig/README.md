@@ -6,6 +6,7 @@
 - `@f2e-spec-next/tsconfig/node.json`：Node.js 纯 ESM 库/服务配置（`NodeNext` + `.d.ts`）
 - `@f2e-spec-next/tsconfig/web.json`：现代前端打包器项目配置（`Bundler` + `DOM` + `noEmit`）
 - `@f2e-spec-next/tsconfig/react.json`：React 项目配置（继承 `web.json` + `react-jsx`）
+- `@f2e-spec-next/tsconfig/vue.json`：Vue 3 项目配置（继承 `web.json` + `preserve` JSX + `verbatimModuleSyntax`，配合 `vue-tsc --noEmit`）
 
 ## 安装
 

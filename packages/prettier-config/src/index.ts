@@ -21,6 +21,7 @@ const config: Config = {
   bracketSameLine: false,
   arrowParens: 'always',
   endOfLine: 'lf',
+  vueIndentScriptAndStyle: false,
   plugins: [packagejsonPlugin],
 };
 

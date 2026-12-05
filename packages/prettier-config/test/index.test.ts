@@ -10,6 +10,7 @@ describe('@f2e-spec-next/prettier-config', () => {
     expect(config.semi).toBe(true);
     expect(config.trailingComma).toBe('all');
     expect(config.endOfLine).toBe('lf');
+    expect(config.vueIndentScriptAndStyle).toBe(false);
   });
 
   it('可正确格式化 TypeScript 代码', async () => {

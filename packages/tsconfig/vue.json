@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "F2E Spec Next Vue 3",
+  "extends": "./web.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force"
+  }
+}
