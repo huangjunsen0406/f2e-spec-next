@@ -1,0 +1,53 @@
+{
+  "name": "@f2e-spec-next/oxfmt-config",
+  "version": "0.1.0",
+  "description": "面向现代前端工程的 Oxfmt 共享格式化配置（基于 Oxc 生态）",
+  "keywords": [
+    "oxfmt",
+    "oxfmt-config",
+    "oxc",
+    "code-formatting",
+    "f2e-spec-next"
+  ],
+  "homepage": "https://github.com/huangjunsen0406/f2e-spec-next#readme",
+  "bugs": {
+    "url": "https://github.com/huangjunsen0406/f2e-spec-next/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huangjunsen0406/f2e-spec-next.git",
+    "directory": "packages/oxfmt-config"
+  },
+  "license": "MIT",
+  "author": "Huangjunsen <951434130@qq.com>",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.45.0"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.40.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
