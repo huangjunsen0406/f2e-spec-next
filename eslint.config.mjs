@@ -1,5 +1,5 @@
 import { base } from '@f2e-spec-next/eslint-config';
-import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
+import skipFormatting from 'eslint-config-prettier/flat';
 
 export default [
   {
@@ -14,7 +14,7 @@ export default [
     ],
   },
   ...base,
-  eslintPluginPrettierRecommended,
+  skipFormatting,
   {
     rules: {
       'no-console': 'off',

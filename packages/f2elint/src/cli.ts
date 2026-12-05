@@ -20,7 +20,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
 
   program
     .argument('[project]', '项目根目录路径', '.')
-    .option('--template <template>', '预设模板类型（base / react / custom）', 'react')
+    .option('--template <template>', '预设模板类型（base / react / vue / custom）', 'react')
     .option('--eslint-pkg <pkg>', '自定义社区 ESLint 配置包名（配合 --template custom 使用）')
     .option('--stylelint', '启用 Stylelint 17 样式检查', false)
     .option('--prettier', '启用 Prettier 3 代码格式化', false)
@@ -62,6 +62,7 @@ if (process.argv.length > 2 && !process.argv.includes('init')) {
       message: '🧰 选择 ESLint 规范预设',
       options: [
         { value: 'react', label: 'React + TypeScript（@f2e-spec-next/eslint-config）' },
+        { value: 'vue', label: 'Vue 3 <script setup lang="ts">（@f2e-spec-next/eslint-config）' },
         { value: 'base', label: 'Base JS / TS（@f2e-spec-next/eslint-config）' },
         { value: 'custom', label: '自定义社区包（手动输入任意 npm 包名）' },
       ],

@@ -1,4 +1,4 @@
 /** @type {import('stylelint').Config} */
 export default {
-  extends: ['@f2e-spec-next/stylelint-config'<% if (prettier) { %>, 'stylelint-prettier/recommended'<% } %>],
+  extends: ['@f2e-spec-next/stylelint-config'],
 };

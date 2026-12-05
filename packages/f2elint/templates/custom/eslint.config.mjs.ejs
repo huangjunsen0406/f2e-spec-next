@@ -1,9 +1,11 @@
-import customConfig from '<%= eslintPkg %>';<% if (prettier) { %>
-import prettier from 'eslint-plugin-prettier/recommended';<% } %>
+import customConfig from '<%= eslintPkg %>';<% if (prettier || oxfmt) { %>
+import skipFormatting from 'eslint-config-prettier/flat';<% } %>
 
 // 请根据 <%= eslintPkg %> 的文档按需微调：
 // - 工厂函数预设（如 @antfu/eslint-config / @sxzz/eslint-config）：直接调用 customConfig()
 // - 静态配置数组：直接展开 [...customConfig]
 const resolved = typeof customConfig === 'function' ? customConfig() : customConfig;
 
-export default Array.isArray(resolved) ? [...resolved<% if (prettier) { %>, prettier<% } %>] : resolved;
+export default Array.isArray(resolved)
+  ? [...resolved<% if (prettier || oxfmt) { %>, skipFormatting<% } %>]
+  : resolved;

@@ -1,4 +1,4 @@
-import { react } from '@f2e-spec-next/eslint-config';<% if (prettier) { %>
-import prettier from 'eslint-plugin-prettier/recommended';<% } %>
+import { react } from '@f2e-spec-next/eslint-config';<% if (prettier || oxfmt) { %>
+import skipFormatting from 'eslint-config-prettier/flat';<% } %>
 
-export default [...react<% if (prettier) { %>, prettier<% } %>];
+export default [...react<% if (prettier || oxfmt) { %>, skipFormatting<% } %>];

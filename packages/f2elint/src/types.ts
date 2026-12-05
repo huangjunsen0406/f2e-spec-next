@@ -1,4 +1,4 @@
-export type TemplateType = 'base' | 'react' | 'custom';
+export type TemplateType = 'base' | 'react' | 'vue' | 'custom';
 
 export interface F2elintOptions {
   template?: TemplateType;

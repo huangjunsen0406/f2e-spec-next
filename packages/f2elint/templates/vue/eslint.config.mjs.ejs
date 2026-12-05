@@ -1,0 +1,4 @@
+import { vue } from '@f2e-spec-next/eslint-config';<% if (prettier || oxfmt) { %>
+import skipFormatting from 'eslint-config-prettier/flat';<% } %>
+
+export default [...vue<% if (prettier || oxfmt) { %>, skipFormatting<% } %>];

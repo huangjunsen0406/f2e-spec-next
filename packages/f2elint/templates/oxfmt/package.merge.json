@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@f2e-spec-next/oxfmt-config": "^0.1.0",
+    "eslint-config-prettier": "^10.1.8",
     "oxfmt": "^0.45.0"
   }
 }

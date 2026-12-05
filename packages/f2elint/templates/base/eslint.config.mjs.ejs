@@ -1,4 +1,4 @@
-import { base } from '@f2e-spec-next/eslint-config';<% if (prettier) { %>
-import prettier from 'eslint-plugin-prettier/recommended';<% } %>
+import { base } from '@f2e-spec-next/eslint-config';<% if (prettier || oxfmt) { %>
+import skipFormatting from 'eslint-config-prettier/flat';<% } %>
 
-export default [...base<% if (prettier) { %>, prettier<% } %>];
+export default [...base<% if (prettier || oxfmt) { %>, skipFormatting<% } %>];

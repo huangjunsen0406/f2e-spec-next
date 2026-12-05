@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "devDependencies": {
+    "vue-tsc": "^2.2.0"
+  }
+}

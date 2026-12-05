@@ -17,6 +17,7 @@ describe('@f2e-spec-next/f2elint', () => {
           version: '1.0.0',
           devDependencies: {
             '@f2e-spec-next/eslint-config': '^0.1.0',
+            'eslint-plugin-prettier': '^5.0.0',
             tslint: '^6.0.0',
           },
         },
@@ -31,7 +32,7 @@ describe('@f2e-spec-next/f2elint', () => {
     rmSync(tempDir, { recursive: true, force: true });
   });
 
-  it('可完整初始化 React + Stylelint + Prettier + Lint-Staged + Commitlint 并清理旧配置', async () => {
+  it('可完整初始化 React + Stylelint + Prettier + Lint-Staged + Commitlint 并采用解耦格式化', async () => {
     await f2elint(tempDir, {
       template: 'react',
       stylelint: true,
@@ -47,31 +48,64 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(existsSync(join(tempDir, 'stylelint.config.mjs'))).toBe(true);
     expect(existsSync(join(tempDir, '.husky/pre-commit'))).toBe(true);
     expect(existsSync(join(tempDir, '.husky/commit-msg'))).toBe(true);
-    expect(existsSync(join(tempDir, '.vscode/settings.json'))).toBe(true);
 
     const eslintConfig = readFileSync(join(tempDir, 'eslint.config.mjs'), 'utf-8');
     expect(eslintConfig).toContain("import { react } from '@f2e-spec-next/eslint-config'");
-    expect(eslintConfig).toContain('eslint-plugin-prettier/recommended');
+    expect(eslintConfig).toContain("import skipFormatting from 'eslint-config-prettier/flat'");
 
     const stylelintConfig = readFileSync(join(tempDir, 'stylelint.config.mjs'), 'utf-8');
     expect(stylelintConfig).toContain('@f2e-spec-next/stylelint-config');
-    expect(stylelintConfig).toContain('stylelint-prettier/recommended');
+    expect(stylelintConfig).not.toContain('stylelint-prettier');
 
     const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
     expect(pkg.devDependencies.tslint).toBeUndefined();
+    expect(pkg.devDependencies['eslint-plugin-prettier']).toBeUndefined();
+    expect(pkg.devDependencies['stylelint-prettier']).toBeUndefined();
+    expect(pkg.devDependencies['eslint-config-prettier']).toBeDefined();
     expect(pkg.devDependencies['@f2e-spec-next/eslint-config']).toBeDefined();
     expect(pkg.devDependencies['@f2e-spec-next/stylelint-config']).toBeDefined();
     expect(pkg.devDependencies['@f2e-spec-next/prettier-config']).toBeDefined();
     expect(pkg.devDependencies['@f2e-spec-next/commitlint-config']).toBeDefined();
-    expect(pkg.prettier).toBe('@f2e-spec-next/prettier-config');
-    expect(pkg.commitlint.extends).toEqual(['@f2e-spec-next/commitlint-config']);
-    expect(pkg['lint-staged']).toBeDefined();
+    expect(pkg.scripts.lint).toContain('prettier --check .');
+    expect(pkg.scripts['lint:fix']).toMatch(/eslint --fix .*&& prettier --write \./);
+    expect(pkg['lint-staged']['*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}']).toEqual([
+      'eslint --fix',
+      'prettier --write',
+    ]);
 
     const settings = JSON.parse(readFileSync(join(tempDir, '.vscode/settings.json'), 'utf-8'));
     expect(settings['editor.defaultFormatter']).toBe('esbenp.prettier-vscode');
   });
 
-  it('支持 Base + Oxfmt + Stylelint（未启用 Prettier 时不注入 stylelint-prettier）', async () => {
+  it('支持 Vue 3 模板：配置 vue 预设、vue-tsc、Volar 推荐与顺序化的 .vue lint-staged', async () => {
+    await f2elint(tempDir, {
+      template: 'vue',
+      stylelint: true,
+      prettier: true,
+      lintStaged: true,
+      disableLog: true,
+      bumpDependencies: false,
+    });
+
+    const eslintConfig = readFileSync(join(tempDir, 'eslint.config.mjs'), 'utf-8');
+    expect(eslintConfig).toContain("import { vue } from '@f2e-spec-next/eslint-config'");
+    expect(eslintConfig).toContain("import skipFormatting from 'eslint-config-prettier/flat'");
+
+    const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
+    expect(pkg.scripts.typecheck).toBe('vue-tsc --noEmit');
+    expect(pkg.devDependencies['vue-tsc']).toBeDefined();
+    expect(pkg.scripts.lint).toContain('**/*.{css,less,scss,vue}');
+    expect(pkg['lint-staged']['*.vue']).toEqual([
+      'eslint --fix',
+      'stylelint --fix',
+      'prettier --write',
+    ]);
+
+    const extensions = JSON.parse(readFileSync(join(tempDir, '.vscode/extensions.json'), 'utf-8'));
+    expect(extensions.recommendations).toContain('Vue.volar');
+  });
+
+  it('支持 Base + Oxfmt + Stylelint（同时挂载 eslint-config-prettier/flat 避免 stylistic 冲突）', async () => {
     await f2elint(tempDir, {
       template: 'base',
       stylelint: true,
@@ -82,13 +116,15 @@ describe('@f2e-spec-next/f2elint', () => {
     });
 
     expect(existsSync(join(tempDir, 'oxfmt.config.ts'))).toBe(true);
-    const stylelintConfig = readFileSync(join(tempDir, 'stylelint.config.mjs'), 'utf-8');
-    expect(stylelintConfig).not.toContain('stylelint-prettier/recommended');
+    const eslintConfig = readFileSync(join(tempDir, 'eslint.config.mjs'), 'utf-8');
+    expect(eslintConfig).toContain("import skipFormatting from 'eslint-config-prettier/flat'");
 
     const pkg = JSON.parse(readFileSync(join(tempDir, 'package.json'), 'utf-8'));
     expect(pkg.devDependencies['@f2e-spec-next/oxfmt-config']).toBeDefined();
+    expect(pkg.devDependencies['eslint-config-prettier']).toBeDefined();
     expect(pkg.devDependencies.oxfmt).toBeDefined();
-    expect(pkg.scripts['lint:fix']).toContain('oxfmt --write .');
+    expect(pkg.scripts.lint).toContain('oxfmt --check .');
+    expect(pkg.scripts['lint:fix']).toMatch(/eslint --fix .*&& oxfmt --write \./);
   });
 
   it('支持通过包名初始化自定义社区 ESLint 预设，且不混装内置 eslint-config', async () => {

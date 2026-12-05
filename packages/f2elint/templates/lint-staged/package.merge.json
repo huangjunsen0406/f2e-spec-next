@@ -3,10 +3,11 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": "eslint --fix"<% if (stylelint) { %>,
-    "*.{css,less,scss}": "stylelint --fix"<% } %><% if (oxfmt) { %>,
-    "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "oxfmt --write"<% } else if (prettier) { %>,
-    "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "prettier --write"<% } %>
+    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": <% if (oxfmt) { %>["eslint --fix", "oxfmt --write"]<% } else if (prettier) { %>["eslint --fix", "prettier --write"]<% } else { %>"eslint --fix"<% } %><% if (template === 'vue') { %>,
+    "*.vue": ["eslint --fix"<% if (stylelint) { %>, "stylelint --fix"<% } %><% if (oxfmt) { %>, "oxfmt --write"<% } else if (prettier) { %>, "prettier --write"<% } %>]<% } %><% if (stylelint) { %>,
+    "*.{css,less,scss}": <% if (oxfmt) { %>["stylelint --fix", "oxfmt --write"]<% } else if (prettier) { %>["stylelint --fix", "prettier --write"]<% } else { %>"stylelint --fix"<% } %><% } %><% if (oxfmt) { %>,
+    "*.{html,json,md,yaml,yml}": "oxfmt --write"<% } else if (prettier) { %>,
+    "*.{html,json,md,yaml,yml}": "prettier --write"<% } %>
   },
   "devDependencies": {
     "husky": "^9.1.7",

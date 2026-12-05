@@ -22,8 +22,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preinstall": "npx only-allow pnpm",
-    "lint": "eslint .",
-    "lint:fix": "prettier --write . && eslint --fix .",
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint --fix . && prettier --write .",
     "prepare": "husky",
     "release": "pnpm build && pnpm publish -r --access public --no-git-checks && changeset tag",
     "test": "vitest run",
@@ -42,8 +42,11 @@
     }
   },
   "lint-staged": {
-    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": "eslint --fix",
-    "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "prettier --write"
+    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,html,json,less,md,scss,yaml,yml}": "prettier --write"
   },
   "prettier": "@f2e-spec-next/prettier-config",
   "devDependencies": {

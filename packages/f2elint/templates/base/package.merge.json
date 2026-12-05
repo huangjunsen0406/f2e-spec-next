@@ -1,7 +1,7 @@
 {
   "scripts": {
-    "lint": "eslint .<% if (stylelint) { %> && stylelint --allow-empty-input \"**/*.{css,less,scss}\"<% } %>",
-    "lint:fix": "<% if (oxfmt) { %>oxfmt --write . && <% } else if (prettier) { %>prettier --write . && <% } %>eslint --fix .<% if (stylelint) { %> && stylelint --allow-empty-input --fix \"**/*.{css,less,scss}\"<% } %>"
+    "lint": "eslint .<% if (stylelint) { %> && stylelint --allow-empty-input \"**/*.{css,less,scss<% if (template === 'vue') { %>,vue<% } %>}\"<% } %><% if (oxfmt) { %> && oxfmt --check .<% } else if (prettier) { %> && prettier --check .<% } %>",
+    "lint:fix": "eslint --fix .<% if (stylelint) { %> && stylelint --allow-empty-input --fix \"**/*.{css,less,scss<% if (template === 'vue') { %>,vue<% } %>}\"<% } %><% if (oxfmt) { %> && oxfmt --write .<% } else if (prettier) { %> && prettier --write .<% } %>"
   },
   "devDependencies": {<% if (template !== 'custom') { %>
     "@f2e-spec-next/eslint-config": "^0.1.0",<% } %>
