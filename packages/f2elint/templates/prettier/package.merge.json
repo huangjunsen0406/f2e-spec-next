@@ -1,7 +1,7 @@
 {
   "prettier": "@f2e-spec-next/prettier-config",
   "devDependencies": {
-    "@f2e-spec-next/prettier-config": "^0.1.0",
+    "@f2e-spec-next/prettier-config": ">=0.2.0 <1.0.0",
     "eslint-config-prettier": "^10.1.8",
     "prettier": "^3.6.2"
   }

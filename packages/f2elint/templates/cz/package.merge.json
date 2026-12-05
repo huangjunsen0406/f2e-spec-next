@@ -3,7 +3,7 @@
     "commit": "czg"
   },
   "devDependencies": {
-    "@f2e-spec-next/commitlint-config": "^0.1.0",
+    "@f2e-spec-next/commitlint-config": ">=0.2.0 <1.0.0",
     "czg": "^1.14.1"
   }
 }

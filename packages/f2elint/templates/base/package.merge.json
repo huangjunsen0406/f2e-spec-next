@@ -4,7 +4,7 @@
     "lint:fix": "eslint --fix .<% if (stylelint) { %> && stylelint --allow-empty-input --fix \"**/*.{css,less,scss<% if (template === 'vue') { %>,vue<% } %>}\"<% } %><% if (oxfmt) { %> && oxfmt --write .<% } else if (prettier) { %> && prettier --write .<% } %>"
   },
   "devDependencies": {<% if (template !== 'custom') { %>
-    "@f2e-spec-next/eslint-config": "^0.1.0",<% } %>
+    "@f2e-spec-next/eslint-config": ">=0.2.0 <1.0.0",<% } %>
     "eslint": "^9.34.0"
   }
 }

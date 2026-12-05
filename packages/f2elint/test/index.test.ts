@@ -63,10 +63,10 @@ describe('@f2e-spec-next/f2elint', () => {
     expect(pkg.devDependencies['eslint-plugin-prettier']).toBeUndefined();
     expect(pkg.devDependencies['stylelint-prettier']).toBeUndefined();
     expect(pkg.devDependencies['eslint-config-prettier']).toBeDefined();
-    expect(pkg.devDependencies['@f2e-spec-next/eslint-config']).toBeDefined();
-    expect(pkg.devDependencies['@f2e-spec-next/stylelint-config']).toBeDefined();
-    expect(pkg.devDependencies['@f2e-spec-next/prettier-config']).toBeDefined();
-    expect(pkg.devDependencies['@f2e-spec-next/commitlint-config']).toBeDefined();
+    expect(pkg.devDependencies['@f2e-spec-next/eslint-config']).toBe('>=0.2.0 <1.0.0');
+    expect(pkg.devDependencies['@f2e-spec-next/stylelint-config']).toBe('>=0.2.0 <1.0.0');
+    expect(pkg.devDependencies['@f2e-spec-next/prettier-config']).toBe('>=0.2.0 <1.0.0');
+    expect(pkg.devDependencies['@f2e-spec-next/commitlint-config']).toBe('>=0.2.0 <1.0.0');
     expect(pkg.scripts.lint).toContain('prettier --check .');
     expect(pkg.scripts['lint:fix']).toMatch(/eslint --fix .*&& prettier --write \./);
     expect(pkg['lint-staged']['*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}']).toEqual([
