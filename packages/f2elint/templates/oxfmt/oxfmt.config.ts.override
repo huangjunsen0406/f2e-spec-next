@@ -1,0 +1,3 @@
+import config from '@f2e-spec-next/oxfmt-config';
+
+export default config;

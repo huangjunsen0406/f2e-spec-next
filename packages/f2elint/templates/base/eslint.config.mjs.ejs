@@ -1,0 +1,4 @@
+import { base } from '@f2e-spec-next/eslint-config';<% if (prettier) { %>
+import prettier from 'eslint-plugin-prettier/recommended';<% } %>
+
+export default [...base<% if (prettier) { %>, prettier<% } %>];

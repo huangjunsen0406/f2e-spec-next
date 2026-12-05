@@ -1,0 +1,24 @@
+{
+  "commitlint": null,
+  "devDependencies": {
+    "@commitlint/cli": null,
+    "@typescript-eslint/eslint-plugin": null,
+    "@typescript-eslint/parser": null,
+    "eslint-config-airbnb-base": null,
+    "eslint-config-prettier": null,
+    "eslint-plugin-prettier": null,
+    "eslint-plugin-react": null,
+    "eslint-plugin-react-hooks": null,
+    "husky": null,
+    "lint-staged": null,
+    "prettier": null,
+    "stylelint": null,
+    "stylelint-config-prettier": null,
+    "stylelint-prettier": null,
+    "tslint": null
+  },
+  "eslintConfig": null,
+  "husky": null,
+  "lint-staged": null,
+  "stylelint": null
+}

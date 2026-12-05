@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "@f2e-spec-next/stylelint-config": "^0.1.0",
+    "stylelint": "^17.6.0"
+  }
+}

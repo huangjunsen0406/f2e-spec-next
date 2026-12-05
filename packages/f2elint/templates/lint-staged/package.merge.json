@@ -1,0 +1,15 @@
+{
+  "scripts": {
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}": "eslint --fix"<% if (stylelint) { %>,
+    "*.{css,less,scss}": "stylelint --fix"<% } %><% if (oxfmt) { %>,
+    "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "oxfmt --write"<% } else if (prettier) { %>,
+    "*.{cjs,css,cts,html,js,json,jsx,less,md,mjs,mts,scss,ts,tsx,yaml,yml}": "prettier --write"<% } %>
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.5"
+  }
+}
