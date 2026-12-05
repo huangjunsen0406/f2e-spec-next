@@ -1,22 +1,27 @@
 # `@f2e-spec-next/commitlint-config`
 
-基于 [Conventional Commits](https://www.conventionalcommits.org/) 的 **Commitlint 纯 ESM** 共享配置，默认放开 `subject-case` 限制，对中文提交描述原生友好。
+基于 [Conventional Commits](https://www.conventionalcommits.org/) 的 **Commitlint 纯 ESM** 共享配置，默认放开 `subject-case` 限制，对中文提交描述原生友好，并内置 `czg` / `cz-git` 中文交互式提交引导（`prompt`）。
 
 ## 安装
 
 ```bash
 pnpm add -D @commitlint/cli @f2e-spec-next/commitlint-config
+
+# 可选：搭配 czg 获得交互式提交（pnpm commit）
+pnpm add -D czg
 ```
 
 ## 使用方式
 
-在项目根目录创建 `commitlint.config.mjs`（或通过 `f2elint --commitlint` 自动配置）：
+在项目根目录创建 `commitlint.config.mjs`（`f2elint --commitlint` 或 `--cz` 会自动生成）：
 
 ```js
-export default {
-  extends: ['@f2e-spec-next/commitlint-config'],
-};
+export { default } from '@f2e-spec-next/commitlint-config';
 ```
+
+::: tip 为什么推荐 `export { default }` 而不是 `extends`？
+`commitlint` 会递归解析 `extends`，但 `czg` / `cz-git` 只读取顶层的 `prompt` 字段。使用一行 `export { default } from '@f2e-spec-next/commitlint-config'` 可以让 `commitlint` 与 `czg` 共用同一份配置，零重复维护。
+:::
 
 配合 Husky v9 在 `.husky/commit-msg` 中拦截不规范提交：
 
@@ -67,4 +72,32 @@ feat(eslint-config): 新增 Vue 3 script setup 组合式预设
 fix(prettier-config): 修复 pnpm 严格模式下插件路径解析问题
 docs(site): 完善 VitePress 子包参考文档与 FAQ
 ci(release): 优化自动化发版流水线鉴权配置
+```
+
+## 可选搭配 `czg` 交互式提交
+
+本包内置了 `COMMIT_PROMPT`（中文交互提示、与上述 11 种 `type` 完全对齐，默认 `useEmoji: false` 以保持标准 Conventional Commits 兼容）。
+
+安装 `czg` 并在 `package.json` 添加脚本即可通过 `pnpm commit` 启动交互式提交：
+
+```json
+{
+  "scripts": {
+    "commit": "czg"
+  }
+}
+```
+
+如需开启提交 Emoji，只需在 `commitlint.config.mjs` 中覆写一行：
+
+```js
+import config from '@f2e-spec-next/commitlint-config';
+
+export default {
+  ...config,
+  prompt: {
+    ...config.prompt,
+    useEmoji: true,
+  },
+};
 ```
