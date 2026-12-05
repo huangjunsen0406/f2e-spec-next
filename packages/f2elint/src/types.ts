@@ -8,4 +8,5 @@ export interface F2elintOptions {
   commitlint?: boolean;
   lintStaged?: boolean;
   disableLog?: boolean;
+  bumpDependencies?: boolean;
 }

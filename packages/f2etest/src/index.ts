@@ -8,6 +8,7 @@ export type TemplateType = 'base' | 'web' | 'react' | 'preact';
 export interface F2etestOptions {
   template?: TemplateType;
   disableLog?: boolean;
+  bumpDependencies?: boolean;
 }
 
 export default async function f2etest(
@@ -22,7 +23,7 @@ export default async function f2etest(
     init(join(currentDir, '..', 'templates', name), projectFullPath, options, {
       disableLog: options.disableLog,
       prettier,
-      bumpDependencies: true,
+      bumpDependencies: options.bumpDependencies ?? true,
     });
 
   await initTemplate('base');

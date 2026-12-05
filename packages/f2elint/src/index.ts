@@ -14,8 +14,9 @@ export default async function f2elint(
   const currentDir = dirname(fileURLToPath(import.meta.url));
   const template: TemplateType = options.template || 'base';
 
-  const normalizedOptions: Required<Omit<F2elintOptions, 'disableLog'>> & {
+  const normalizedOptions: Required<Omit<F2elintOptions, 'disableLog' | 'bumpDependencies'>> & {
     disableLog?: boolean;
+    bumpDependencies?: boolean;
   } = {
     template,
     stylelint: Boolean(options.stylelint),
@@ -24,13 +25,14 @@ export default async function f2elint(
     commitlint: Boolean(options.commitlint),
     lintStaged: Boolean(options.lintStaged),
     disableLog: options.disableLog,
+    bumpDependencies: options.bumpDependencies,
   };
 
   const initTemplate = (name: string) =>
     init(join(currentDir, '..', 'templates', name), projectFullPath, normalizedOptions, {
       disableLog: options.disableLog,
       prettier,
-      bumpDependencies: true,
+      bumpDependencies: options.bumpDependencies ?? true,
     });
 
   await initTemplate('base');

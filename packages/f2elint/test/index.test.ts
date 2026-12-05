@@ -38,6 +38,7 @@ describe('@f2e-spec-next/f2elint', () => {
       lintStaged: true,
       commitlint: true,
       disableLog: true,
+      bumpDependencies: false,
     });
 
     expect(existsSync(join(tempDir, '.eslintrc.js'))).toBe(false);
@@ -73,6 +74,7 @@ describe('@f2e-spec-next/f2elint', () => {
       prettier: false,
       oxfmt: true,
       disableLog: true,
+      bumpDependencies: false,
     });
 
     expect(existsSync(join(tempDir, 'oxfmt.config.ts'))).toBe(true);
